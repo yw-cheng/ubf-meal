@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 Taiwan UBF Summer Bible Conference — 便當訂購 Meal Order</title>
+<link rel="preconnect" href="https://i.ibb.co">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 主色 · 藍色可愛風 blue & cute */
+    --blue:#4a9ee8; --blue-dark:#2f6fd0; --blue-deep:#1f4f9e;
+    --sky:#eaf4ff; --sky-2:#d8ebff;
+    --mint:#35b6b0; --mint-dark:#1e8a86;
+    --sun:#ffc84d; --pink:#ff8fab;
+    --ink:#20344d; --muted:#6d829c;
+    --ok:#1e9e6a;
+    --line:rgba(74,158,232,.22);
+    --shadow:0 4px 14px rgba(47,111,208,.10);
+    --shadow-lg:0 8px 24px rgba(47,111,208,.16);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Varela Round","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink); line-height:1.55;
+    background:
+      radial-gradient(circle at 12% 8%, #ffffff 0 42px, transparent 43px),
+      radial-gradient(circle at 88% 22%, #ffffff 0 30px, transparent 31px),
+      radial-gradient(circle at 20% 60%, #ffffff 0 24px, transparent 25px),
+      radial-gradient(circle at 78% 82%, #ffffff 0 36px, transparent 37px),
+      linear-gradient(180deg,var(--sky-2) 0%, var(--sky) 30%, #f3f9ff 100%);
+    background-attachment:fixed;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .en{font-size:.82em;color:var(--muted);font-weight:400;letter-spacing:.01em}
+  .wrap{max-width:860px;margin:0 auto;padding:0 14px 60px}
+
+  /* ---------- header ---------- */
+  header{
+    position:relative;overflow:hidden;text-align:center;color:#fff;
+    padding:22px 14px 26px;
+    background:linear-gradient(165deg,#63b3f2 0%,var(--blue) 45%,var(--blue-dark) 100%);
+    border-radius:0 0 30px 30px;
+    box-shadow:0 6px 20px rgba(47,111,208,.28);
+  }
+  header::before,header::after{
+    content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16);
+  }
+  header::before{width:120px;height:120px;top:-46px;left:-34px}
+  header::after{width:86px;height:86px;bottom:-38px;right:-20px}
+  header > *{position:relative;z-index:1}
+  header .conf{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#dff0ff;font-weight:700}
+  header h1{margin:8px 0 2px;font-size:1.6rem;letter-spacing:.03em;color:#fff;text-shadow:0 2px 0 rgba(31,79,158,.35)}
+  header h1 small{display:block;font-size:.68rem;letter-spacing:.2em;color:#d5eaff;font-weight:600;margin-top:4px}
+  header .shop{
+    margin-top:12px;font-size:.76rem;color:#1f4f9e;line-height:1.6;
+    background:#fff;display:inline-block;padding:6px 16px;border-radius:99px;
+    box-shadow:0 3px 0 rgba(31,79,158,.18);font-weight:600;
+  }
+
+  /* ---------- steps ---------- */
+  .stepbar{display:flex;gap:8px;justify-content:center;margin:18px 0 4px}
+  .stepbar div{
+    flex:0 0 auto;font-size:.72rem;padding:6px 14px;border-radius:99px;background:#fff;
+    border:2px solid var(--line);color:var(--muted);font-weight:700;
+  }
+  .stepbar div.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 3px 0 var(--blue-deep)}
+
+  .card{
+    background:#fff;border:2px solid var(--line);border-radius:22px;
+    padding:20px;margin-top:14px;box-shadow:var(--shadow);
+  }
+  h2.step{margin:0 0 4px;font-size:1.14rem;color:var(--blue-deep)}
+  h2.step .en{display:block;font-size:.78rem;margin-top:2px}
+
+  /* ---------- name entry ---------- */
+  #screen-login .card{max-width:460px;margin:26px auto 0}
+  label.fld{display:block;font-size:.85rem;font-weight:700;margin:14px 0 6px}
+  label.fld .en{font-weight:400}
+  input[type=text]{
+    width:100%;padding:14px 16px;font-size:1.05rem;border-radius:16px;
+    border:2.5px solid #cfe4fb;background:#f7fbff;color:var(--ink);font-family:inherit;
+  }
+  input[type=text]:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(74,158,232,.15)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    margin-top:16px;padding:14px 16px;font-size:1rem;font-weight:700;border:none;border-radius:99px;
+    cursor:pointer;font-family:inherit;background:var(--blue);color:#fff;
+    box-shadow:0 4px 0 var(--blue-deep);transition:transform .12s, box-shadow .12s, filter .15s;
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue-deep)}
+  .btn.ghost{background:#fff;color:var(--blue-dark);border:2.5px solid var(--line);box-shadow:0 4px 0 rgba(74,158,232,.22)}
+  .btn.ghost:active{box-shadow:0 1px 0 rgba(74,158,232,.22)}
+  .btn.gold{background:linear-gradient(160deg,#ffd166,#ffb703);color:#5a3b00;box-shadow:0 4px 0 #d99400}
+  .btn.gold:active{box-shadow:0 1px 0 #d99400}
+  .btn.sm{width:auto;padding:8px 16px;font-size:.85rem;margin-top:0;box-shadow:0 3px 0 rgba(74,158,232,.22)}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:12px}
+  .err{color:#e0455e;font-size:.85rem;margin-top:8px;font-weight:700;display:none}
+
+  /* ---------- user bar ---------- */
+  .userbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;
+    border:2px solid var(--line);border-radius:20px;padding:12px 16px;margin-top:14px;
+    box-shadow:var(--shadow);flex-wrap:wrap;
+  }
+  .userbar .who{font-size:.92rem;font-weight:700}
+  .userbar .who .en{font-weight:400;display:block}
+  .sync{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--sun);flex:0 0 auto}
+  .dot.live{background:var(--ok);box-shadow:0 0 0 4px rgba(30,158,106,.18)}
+  .dot.off{background:var(--pink)}
+
+  /* ---------- meal slot tabs ---------- */
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:9px;margin-top:14px}
+  .day{
+    background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:10px 6px;
+    text-align:center;cursor:pointer;transition:.16s;
+  }
+  .day:hover{transform:translateY(-2px)}
+  .day b{display:block;font-size:.92rem;color:var(--blue-deep)}
+  .day .meal{display:inline-block;font-size:.66rem;font-weight:700;padding:2px 9px;border-radius:99px;margin-top:4px}
+  .day .meal.lunch{background:#dcf5f3;color:var(--mint-dark)}
+  .day .meal.dinner{background:#dceaff;color:var(--blue-deep)}
+  .day .sub{display:block;font-size:.63rem;color:var(--muted);margin-top:4px;line-height:1.35}
+  .day .pick{display:block;font-size:.66rem;margin-top:7px;padding:3px 6px;border-radius:99px;
+    background:#f0f5fa;color:var(--muted);word-break:break-all}
+  .day.sel{border-color:var(--blue);background:#f2f9ff;box-shadow:0 5px 0 rgba(74,158,232,.28);transform:translateY(-2px)}
+  .day.sel.b{border-color:var(--mint);background:#f1fcfb;box-shadow:0 5px 0 rgba(53,182,176,.28)}
+  .day.done .pick{background:#e2f7ee;color:var(--ok);font-weight:700}
+
+  /* ---------- menu ---------- */
+  .shopbar{
+    border-radius:20px;padding:13px 18px;margin:22px 0 10px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,#63b3f2,var(--blue-dark));box-shadow:0 5px 0 rgba(31,79,158,.22);
+  }
+  .shopbar.b{background:linear-gradient(150deg,#57d0c9,var(--mint-dark));box-shadow:0 5px 0 rgba(30,138,134,.25)}
+  .shopbar::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;
+    background:rgba(255,255,255,.15);right:-26px;top:-34px}
+  .shopbar .t{font-size:1.04rem;font-weight:700;position:relative;z-index:1}
+  .shopbar .t .en{color:#eaf6ff;display:block;font-size:.74rem}
+  .shopbar .meta{font-size:.72rem;color:#eaf6ff;margin-top:5px;position:relative;z-index:1}
+  .menuhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 10px;flex-wrap:wrap}
+  .menuhead h3{margin:0;font-size:1.02rem;color:var(--blue-deep)}
+  .menuhead h3 .en{display:block;font-size:.74rem}
+  .cat{
+    margin:18px 2px 10px;font-size:.92rem;font-weight:700;color:var(--mint-dark);
+    background:#e6faf8;border-radius:99px;padding:7px 16px;display:inline-block;
+  }
+  .cat .en{display:block;font-size:.72rem;font-weight:400;color:#5c9c99}
+  .menu{display:grid;gap:11px}
+  .item{
+    display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;background:#fff;
+    border:2.5px solid var(--line);border-radius:20px;padding:11px;cursor:pointer;
+    transition:.16s;position:relative;
+  }
+  .item.nopic{grid-template-columns:50px 1fr auto}
+  .item:hover{border-color:#9ccdf5;transform:translateY(-2px)}
+  .item.sel{border-color:var(--blue);background:#f4faff;box-shadow:0 5px 0 rgba(74,158,232,.28);transform:translateY(-2px)}
+  .item.b.sel{border-color:var(--mint);background:#f2fcfb;box-shadow:0 5px 0 rgba(53,182,176,.28)}
+  .thumbwrap{position:relative;line-height:0;width:78px;height:78px;overflow:hidden;border-radius:16px}
+  .thumb{width:78px;height:78px;object-fit:cover;background:#e6f1fb;border:2px solid #eaf3fc;display:block}
+  .zoom{position:absolute;right:4px;bottom:4px;background:rgba(31,79,158,.72);color:#fff;font-size:.6rem;
+    padding:2px 6px;border-radius:99px;line-height:1.5;pointer-events:none}
+  .numtile{
+    width:50px;height:50px;border-radius:16px;background:#e6faf8;border:2px solid #c9efec;
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--mint-dark);font-size:1.1rem;
+  }
+  .info .no{display:inline-block;background:var(--blue);color:#fff;font-size:.66rem;font-weight:700;
+    min-width:24px;height:20px;line-height:20px;text-align:center;border-radius:99px;margin-right:6px;
+    vertical-align:1px;padding:0 5px}
+  .item.b .info .no{background:var(--mint)}
+  .item.nopic .info .no{display:none}
+  .info .cn{font-size:1rem;font-weight:700}
+  .info .enname{font-size:.74rem;color:var(--muted);margin-top:2px}
+  .info .price{font-size:.84rem;color:var(--blue-dark);font-weight:700;margin-top:4px}
+  .item.b .info .price{color:var(--mint-dark)}
+  .count{text-align:center;min-width:54px}
+  .count b{display:block;font-size:1.35rem;color:var(--blue-dark);line-height:1.1}
+  .item.b .count b{color:var(--mint-dark)}
+  .count span{display:block;font-size:.62rem;color:var(--muted)}
+  .names{grid-column:1/-1;font-size:.72rem;color:var(--muted);border-top:2px dotted #dceaf7;
+    padding-top:8px;margin-top:2px;word-break:break-word}
+  .names b{color:var(--blue-dark);font-weight:700}
+  .item.b .names b{color:var(--mint-dark)}
+  .check{
+    position:absolute;top:-10px;right:-6px;background:var(--blue);color:#fff;font-size:.66rem;
+    font-weight:700;padding:3px 11px;border-radius:99px;box-shadow:0 3px 0 var(--blue-deep);display:none;
+  }
+  .item.b .check{background:var(--mint);box-shadow:0 3px 0 var(--mint-dark)}
+  .item.sel .check{display:block}
+
+  /* ---------- summary ---------- */
+  .actions{display:grid;gap:11px;margin-top:24px}
+  @media(min-width:560px){.actions{grid-template-columns:1fr 1fr}}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:.86rem;margin-top:10px;
+    border:2px solid var(--line);border-radius:16px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:#e8f3ff;color:var(--blue-deep);font-size:.78rem}
+  td.n{text-align:center;font-weight:700;color:var(--blue-dark);width:54px}
+  tfoot td{background:#e8f3ff;font-weight:700;border-bottom:none}
+  .sumday{margin-top:20px}
+  .sumday h4{margin:0 0 2px;color:var(--blue-deep);font-size:1rem}
+  .sumday h4 .en{display:block;font-size:.72rem}
+  .sumday .shopline{font-size:.72rem;color:var(--mint-dark);font-weight:700;margin-bottom:6px}
+
+  /* ---------- lightbox ---------- */
+  #lb{position:fixed;inset:0;background:rgba(18,44,80,.88);display:none;z-index:99;align-items:center;
+    justify-content:center;padding:20px;flex-direction:column;gap:14px;backdrop-filter:blur(3px)}
+  #lb.on{display:flex}
+  #lb img{max-width:100%;max-height:76vh;border-radius:22px;box-shadow:0 12px 44px rgba(0,0,0,.45);border:4px solid #fff}
+  #lb .cap{color:#fff;text-align:center;font-size:.98rem;font-weight:700}
+  #lb .cap span{display:block;font-size:.78rem;color:#c9e2fb;font-weight:400}
+  #lb .close{position:absolute;top:16px;right:16px;background:#fff;color:var(--blue-dark);border:none;
+    font-size:1.5rem;width:44px;height:44px;border-radius:50%;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+  footer{text-align:center;font-size:.72rem;color:var(--muted);padding:28px 14px;line-height:1.9}
+  .banner{background:#fff8e0;border:2px solid #ffdd8a;border-radius:18px;padding:12px 14px;
+    font-size:.78rem;color:#8a6100;margin-top:14px}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="conf">2026 Taiwan UBF Summer Bible Conference</div>
+  <h1>便當訂購系統<small>MEAL ORDER SYSTEM</small></h1>
+  <div class="shop">
+    8/27–8/29　共 5 餐 · 5 meals　|　午餐 Lunch &amp; 晚餐 Dinner
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== STEP 1 : NAME ===== -->
+  <section id="screen-login">
+    <div class="stepbar"><div class="on">STEP 1</div><div>STEP 2</div></div>
+    <div class="card">
+      <h2 class="step">請輸入您的姓名<span class="en">Step 1. Please enter your name</span></h2>
+      <label class="fld" for="nameInput">姓名 <span class="en">/ Name</span></label>
+      <input type="text" id="nameInput" autocomplete="name" placeholder="例如：陳小明 / e.g. John Chen" enterkeyhint="go">
+      <div class="err" id="nameErr"></div>
+      <button class="btn" id="loginBtn">進入點餐　Enter / Start Ordering →</button>
+      <p class="hint">
+        使用同一個姓名再次登入，就可以查看或修改您先前的訂單。<br>
+        <span class="en">Log in with the same name again to review, change or cancel your previous order.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== STEP 2 : ORDER ===== -->
+  <section id="screen-order" class="hide">
+    <div class="stepbar"><div>STEP 1</div><div class="on">STEP 2</div></div>
+
+    <div class="userbar">
+      <div class="who">您好，<span id="whoName"></span><span class="en" id="whoEn"></span></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="sync"><span class="dot" id="syncDot"></span><span id="syncTxt">連線中… Connecting…</span></div>
+        <button class="btn ghost sm" id="logoutBtn">換人 Switch</button>
+      </div>
+    </div>
+
+    <div id="localWarn" class="banner hide">
+      ⚠️ 目前為<b>本機測試模式</b>，訂單只存在這台裝置，不會同步到雲端。請先完成 Firebase 設定。<br>
+      <span class="en">Local test mode — orders are stored on this device only and are not synced to the cloud. Please finish the Firebase setup first.</span>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2 class="step">請選擇餐次與您要的便當<span class="en">Step 2. Choose a meal, then choose your meal box</span></h2>
+      <div class="days" id="dayTabs"></div>
+      <p class="hint" style="margin-bottom:0">每一餐各選 <b>1 個</b>便當；有照片的便當點一下圖片可以放大看。<br>
+      <span class="en">Pick <b>one</b> meal box for each meal. Tap a photo to enlarge it (dinner menu only).</span></p>
+    </div>
+
+    <div class="shopbar" id="shopBar"></div>
+    <div class="menuhead">
+      <h3 id="menuTitle">菜單<span class="en">Menu</span></h3>
+      <div class="sync"><span id="dayTotal"></span></div>
+    </div>
+    <div id="menu"></div>
+
+    <div class="actions">
+      <button class="btn gold" id="summaryBtn">📋 產生訂餐統計表　Generate Order Summary</button>
+      <button class="btn ghost" id="cancelBtn">✕ 取消本餐訂單　Cancel my order for this meal</button>
+    </div>
+
+    <div class="card hide" id="summaryCard">
+      <h2 class="step">訂餐統計表<span class="en">Order Summary</span></h2>
+      <div id="summaryBody"></div>
+      <button class="btn ghost" id="closeSummary" style="margin-top:16px">收合 Close</button>
+    </div>
+  </section>
+
+  <footer>
+    2026 Taiwan UBF Summer Bible Conference · 便當訂購 Meal Order<br>
+    晚餐 Dinner：龍大雞腿飯 Long Da Chicken Leg Rice · 05-2280557 · 嘉義市東區吳鳳南路435號<br>
+    午餐 Lunch：<span id="shopBName2"></span>
+  </footer>
+</div>
+
+<div id="lb">
+  <button class="close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script type="module">
+/* ==================================================================
+   ① FIREBASE 設定 — 把你在 Firebase 主控台拿到的設定貼在這裡
+      FIREBASE CONFIG — paste the config from your Firebase console here
+   ================================================================== */
+const firebaseConfig = {
+  projectId:   "ubf-2026-meal",
+  databaseURL: "https://ubf-2026-meal-default-rtdb.asia-southeast1.firebasedatabase.app"
+};
+/* ================================================================== */
+
+/* ================= 便當店 RESTAURANTS ================= */
+const SHOPS = {
+  A: {
+    key:"A", cn:"龍大雞腿飯", en:"Long Da Chicken Leg Rice",
+    tel:"05-2280557", addr:"嘉義市東區吳鳳南路435號 / No.435, Wufeng S. Rd., Chiayi City"
+  },
+  B: {
+    /* ↓↓↓ 這家店的店名／電話／地址請自行修改 · edit this restaurant's name, phone, address ↓↓↓ */
+    key:"B", cn:"咖哩簡餐便當店", en:"Curry & Set Meal Bento Shop",
+    tel:"（請填入電話 / phone）", addr:"（請填入地址 / address）"
+  }
+};
+
+/* ================= 菜單 MENUS ================= */
+/* A = 晚餐 dinner（有照片 with photos）  B = 午餐 lunch（無照片 no photos） */
+const MENU = {
+A: [
+  {id:"A1", cn:"雙鮮飯",   en:"Seafood Combo Rice",        price:140, img:"https://i.ibb.co/Ps8kFDBN/2026-08-20-9-03-34.png"},
+  {id:"A2", cn:"三寶飯",   en:"Three-Meat Combo Rice",     price:130, img:"https://i.ibb.co/zVm9RS8r/2026-08-20-9-11-14.png"},
+  {id:"A3", cn:"雞腿飯",   en:"Fried Chicken Leg Rice",    price:120, img:"https://i.ibb.co/Dg8MGmP0/2026-08-20-9-12-01.png"},
+  {id:"A4", cn:"雞排飯",   en:"Fried Chicken Cutlet Rice", price:120, img:"https://i.ibb.co/JRGmYbrv/2026-08-20-9-12-37.png"},
+  {id:"A5", cn:"蝦捲飯",   en:"Shrimp Roll Rice",          price:120, img:"https://i.ibb.co/6c6t0BKx/2026-08-20-9-13-32.png"},
+  {id:"A6", cn:"魚排飯",   en:"Fried Fish Fillet Rice",    price:120, img:"https://i.ibb.co/6chX075w/2026-08-20-9-14-28.png"},
+  {id:"A7", cn:"香腸飯",   en:"Taiwanese Sausage Rice",    price:120, img:"https://i.ibb.co/1Yn8vbX0/2026-08-20-9-25-46.png"},
+  {id:"A8", cn:"招牌飯",   en:"Signature Combo Rice (Fried Pork Chop + Shrimp Roll)", price:110, img:"https://i.ibb.co/NntnNZKF/2026-08-20-9-26-32.png"},
+  {id:"A9", cn:"工地飯",   en:"Hearty Workman's Rice (Fried Pork Chop + Sausage)",    price:110, img:"https://i.ibb.co/jvctzvJr/2026-08-20-9-27-19.png"},
+  {id:"A10",cn:"滷雞腿飯", en:"Braised Chicken Leg Rice",  price:100, img:"https://i.ibb.co/W4TR4dC5/2026-08-20-9-28-20.png"},
+  {id:"A11",cn:"排骨飯",   en:"Pork Chop Rice",            price:100, img:"https://i.ibb.co/8DxNWTbb/2026-08-20-9-28-59.png"},
+  {id:"A12",cn:"滷排骨飯", en:"Braised Pork Chop Rice",    price:100, img:"https://i.ibb.co/Kp3XSY8X/2026-08-20-9-29-37.png"},
+  {id:"A13",cn:"特製飯",   en:"Special Rice Plate (Fried Pork Chop + Braised Egg)",   price:100, img:"https://i.ibb.co/ZzHVztW9/2026-08-20-9-30-19.png"}
+],
+B: [
+  {id:"B1", cat:"curry", cn:"花枝排佐咖哩飯",     en:"Cuttlefish Cutlet with Curry Rice",        price:75},
+  {id:"B2", cat:"curry", cn:"香嫩雞排佐咖哩飯",   en:"Tender Chicken Cutlet with Curry Rice",    price:80},
+  {id:"B3", cat:"curry", cn:"土魠魚條佐咖哩飯",   en:"Fried Mackerel Strips with Curry Rice",    price:80},
+  {id:"B4", cat:"curry", cn:"里肌豬排佐咖哩飯",   en:"Pork Loin Cutlet with Curry Rice",         price:90},
+  {id:"B5", cat:"curry", cn:"招牌咖哩雞肉飯",     en:"Signature Chicken Curry Rice",             price:95},
+  {id:"B6", cat:"curry", cn:"脆皮雞腿佐咖哩飯",   en:"Crispy Chicken Leg with Curry Rice",       price:130},
+  {id:"B7", cat:"set",   cn:"香酥圓鱈魚飯",       en:"Crispy Fried Cod Rice",                    price:80},
+  {id:"B8", cat:"set",   cn:"日式豬排飯",         en:"Japanese-Style Pork Cutlet Rice",          price:85},
+  {id:"B9", cat:"set",   cn:"醬燒里肌豬排飯",     en:"Braised Pork Loin Cutlet Rice",            price:85},
+  {id:"B10",cat:"set",   cn:"薄鹽鯖魚飯",         en:"Lightly Salted Mackerel Rice",             price:85},
+  {id:"B11",cat:"set",   cn:"滷燒烤排骨飯",       en:"Braised Grilled Pork Rib Rice",            price:90},
+  {id:"B12",cat:"set",   cn:"滷香烤雞腿飯",       en:"Braised Roast Chicken Leg Rice",           price:90},
+  {id:"B13",cat:"set",   cn:"北海鮭魚排飯",       en:"North Sea Salmon Fillet Rice",             price:105},
+  {id:"B14",cat:"set",   cn:"脆皮雞排飯",         en:"Crispy Chicken Cutlet Rice",               price:115},
+  {id:"B15",cat:"set",   cn:"滷照燒雞腿飯",       en:"Braised Teriyaki Chicken Leg Rice",        price:120},
+  {id:"B16",cat:"set",   cn:"鮮嫩脆皮雞腿飯",     en:"Tender Crispy Chicken Leg Rice",           price:120},
+  {id:"B17",cat:"eco",   cn:"經濟便當（主菜天天不一樣）", en:"Economy Bento (main dish changes daily)", price:75}
+]
+};
+const CATS = {
+  curry:{cn:"招牌咖哩套餐系列", en:"Signature Curry Set Series"},
+  set:  {cn:"精緻簡餐系列",     en:"Set Meal Series"},
+  eco:  {cn:"經濟便當",         en:"Economy Bento"}
+};
+
+/* ================= 餐次 MEAL SLOTS ================= */
+const DAYS = [
+  {id:"0827-dinner", shop:"A", date:"8月27日 (四)", meal:"晚餐", mealEn:"Dinner", en:"Thu, Aug 27 · Dinner"},
+  {id:"0828-lunch",  shop:"B", date:"8月28日 (五)", meal:"午餐", mealEn:"Lunch",  en:"Fri, Aug 28 · Lunch"},
+  {id:"0828-dinner", shop:"A", date:"8月28日 (五)", meal:"晚餐", mealEn:"Dinner", en:"Fri, Aug 28 · Dinner"},
+  {id:"0829-lunch",  shop:"B", date:"8月29日 (六)", meal:"午餐", mealEn:"Lunch",  en:"Sat, Aug 29 · Lunch"},
+  {id:"0829-dinner", shop:"A", date:"8月29日 (六)", meal:"晚餐", mealEn:"Dinner", en:"Sat, Aug 29 · Dinner"}
+];
+
+/* ================= 狀態 STATE ================= */
+let me = "", meKey = "";
+let curDay = DAYS[0].id;
+let orders = {};             // { slotId: { personKey: {name, item, ts} } }
+let cloud = false;
+let dbRef = null, fbSet = null, fbRemove = null;
+
+const $ = s => document.querySelector(s);
+const keyOf = n => n.trim().toLowerCase().replace(/\s+/g," ").replace(/[.#$/\[\]]/g,"_");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dayOf  = id => DAYS.find(d => d.id === id);
+const itemsOf = slot => MENU[dayOf(slot).shop];
+const findItem = (slot, itemId) => itemsOf(slot).find(m => m.id === itemId);
+const numOf = m => m.id.slice(1);
+
+/* ================= 雲端 CLOUD ================= */
+async function initCloud(){
+  if (String(firebaseConfig.databaseURL).startsWith("PASTE")) {
+    setSync("off", "本機模式 Local mode");
+    $("#localWarn").classList.remove("hide");
+    orders = JSON.parse(localStorage.getItem("ubf_orders_local") || "{}");
+    return false;
+  }
+  try{
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+    const { getDatabase, ref, onValue, set, remove } =
+      await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js");
+    const app = initializeApp(firebaseConfig);
+    const db  = getDatabase(app);
+    dbRef = (p) => ref(db, p);
+    fbSet = set; fbRemove = remove;
+    onValue(dbRef("orders"), snap => {
+      orders = snap.val() || {};
+      setSync("live", "雲端已同步 Synced");
+      renderAll();
+    }, err => { console.error(err); setSync("off", "連線失敗 Connection failed"); });
+    cloud = true;
+    return true;
+  }catch(e){
+    console.error(e);
+    setSync("off", "連線失敗 Connection failed");
+    $("#localWarn").classList.remove("hide");
+    orders = JSON.parse(localStorage.getItem("ubf_orders_local") || "{}");
+    return false;
+  }
+}
+function setSync(state, txt){
+  $("#syncDot").className = "dot" + (state === "live" ? " live" : state === "off" ? " off" : "");
+  $("#syncTxt").textContent = txt;
+}
+const saveLocal = () => localStorage.setItem("ubf_orders_local", JSON.stringify(orders));
+
+async function writeOrder(slot, itemId){
+  if(!orders[slot]) orders[slot] = {};
+  orders[slot][meKey] = { name: me, item: itemId, ts: Date.now() };
+  if (cloud) await fbSet(dbRef(`orders/${slot}/${meKey}`), orders[slot][meKey]);
+  else { saveLocal(); renderAll(); }
+}
+async function clearOrder(slot){
+  if (orders[slot]) delete orders[slot][meKey];
+  if (cloud) await fbRemove(dbRef(`orders/${slot}/${meKey}`));
+  else { saveLocal(); renderAll(); }
+}
+
+/* ================= 畫面 RENDER ================= */
+function buildDays(){
+  $("#dayTabs").innerHTML = DAYS.map(d => `
+    <div class="day ${d.shop==='B'?'b':''}" data-day="${d.id}">
+      <b>${esc(d.date.split(" ")[0])}</b>
+      <span class="meal ${d.meal==='午餐'?'lunch':'dinner'}">${d.meal} ${d.mealEn}</span>
+      <span class="sub">${esc(SHOPS[d.shop].cn)}</span>
+      <span class="pick" id="pick-${d.id}">未點餐 Not yet</span>
+    </div>`).join("");
+  $("#dayTabs").querySelectorAll(".day").forEach(el =>
+    el.addEventListener("click", () => { curDay = el.dataset.day; buildMenu(); renderAll(); })
+  );
+}
+
+function buildMenu(){
+  const d = dayOf(curDay), shop = SHOPS[d.shop], isB = d.shop === "B";
+  $("#shopBar").className = "shopbar" + (isB ? " b" : "");
+  $("#shopBar").innerHTML = `
+    <div class="t">${esc(shop.cn)}<span class="en">${esc(shop.en)}</span></div>
+    <div class="meta">☎ ${esc(shop.tel)}　${esc(shop.addr)}</div>`;
+  $("#menuTitle").innerHTML =
+    `${esc(d.date)} ${esc(d.meal)} 菜單<span class="en">${esc(d.en)} · Menu</span>`;
+
+  $("#menu").innerHTML = buildMenuHtml();
+
+  $("#menu").querySelectorAll(".item").forEach(el => {
+    el.addEventListener("click", ev => {
+      if (ev.target.dataset.zoom) return;
+      pick(el.dataset.item);
+    });
+  });
+  $("#menu").querySelectorAll("[data-zoom]").forEach(img => {
+    img.addEventListener("click", ev => { ev.stopPropagation(); openLb(img.dataset.zoom); });
+  });
+}
+
+function buildMenuHtml(){
+  const d = dayOf(curDay), isB = d.shop === "B";
+  const list = itemsOf(curDay);
+  let out = "", open = false, lastCat = null;
+  const card = m => {
+    const pic = m.img
+      ? `<div class="thumbwrap"><img class="thumb" src="${m.img}" alt="${esc(m.cn)}" loading="lazy" data-zoom="${m.id}"><span class="zoom">🔍</span></div>`
+      : `<div class="numtile">${numOf(m)}</div>`;
+    return `<div class="item ${m.img?'':'nopic'} ${isB?'b':''}" data-item="${m.id}">
+        <span class="check">✓ 我的選擇 My pick</span>
+        ${pic}
+        <div class="info">
+          <div class="cn"><span class="no">${numOf(m)}</span>${esc(m.cn)}</div>
+          <div class="enname">${esc(m.en)}</div>
+          <div class="price">NT$${m.price}</div>
+        </div>
+        <div class="count"><b id="c-${m.id}">0</b><span>份 orders</span></div>
+        <div class="names" id="n-${m.id}"></div>
+      </div>`;
+  };
+  list.forEach(m => {
+    if (m.cat && m.cat !== lastCat){
+      if (open){ out += `</div>`; open = false; }
+      lastCat = m.cat;
+      out += `<div class="cat">${esc(CATS[m.cat].cn)}<span class="en">${esc(CATS[m.cat].en)}</span></div>`;
+    }
+    if (!open){ out += `<div class="menu">`; open = true; }
+    out += card(m);
+  });
+  if (open) out += `</div>`;
+  return out;
+}
+
+function renderAll(){
+  DAYS.forEach(d => {
+    const tab = document.querySelector(`.day[data-day="${d.id}"]`);
+    if(!tab) return;
+    tab.classList.toggle("sel", d.id === curDay);
+    const mine = orders[d.id]?.[meKey];
+    const pill = document.getElementById("pick-" + d.id);
+    if (mine) {
+      const m = findItem(d.id, mine.item);
+      pill.textContent = "✓ " + (m ? m.cn : "已點");
+      tab.classList.add("done");
+    } else {
+      pill.textContent = "未點餐 Not yet";
+      tab.classList.remove("done");
+    }
+  });
+
+  const dayOrders = orders[curDay] || {};
+  const list = Object.values(dayOrders);
+  $("#dayTotal").textContent = `本餐已點 ${list.length} 份 · ${list.length} ordered`;
+
+  const mine = dayOrders[meKey];
+  itemsOf(curDay).forEach(m => {
+    const who = list.filter(o => o.item === m.id).map(o => o.name).sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+    const c = document.getElementById("c-" + m.id);
+    if (!c) return;
+    c.textContent = who.length;
+    document.getElementById("n-" + m.id).innerHTML = who.length
+      ? `<b>已點 Ordered by：</b>${who.map(esc).join("、")}`
+      : `<span style="opacity:.6">尚無人點選 No orders yet</span>`;
+    document.querySelector(`.item[data-item="${m.id}"]`).classList.toggle("sel", !!mine && mine.item === m.id);
+  });
+
+  if (!$("#summaryCard").classList.contains("hide")) renderSummary();
+}
+
+async function pick(id){
+  const mine = orders[curDay]?.[meKey];
+  if (mine && mine.item === id) await clearOrder(curDay);
+  else await writeOrder(curDay, id);
+  if (!cloud) renderAll();
+}
+
+/* ================= 統計表 SUMMARY ================= */
+function renderSummary(){
+  let html = "", grandQty = 0, grandAmt = 0;
+  DAYS.forEach(d => {
+    const list = Object.values(orders[d.id] || {});
+    let rows = "", qty = 0, amt = 0;
+    MENU[d.shop].forEach(m => {
+      const who = list.filter(o => o.item === m.id).map(o => o.name).sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+      if (!who.length) return;
+      qty += who.length; amt += who.length * m.price;
+      rows += `<tr><td class="n">${numOf(m)}</td>
+        <td><b>${esc(m.cn)}</b><div class="en">${esc(m.en)}</div></td>
+        <td class="n">${who.length}</td>
+        <td>${who.map(esc).join("、")}</td></tr>`;
+    });
+    grandQty += qty; grandAmt += amt;
+    html += `<div class="sumday">
+      <h4>${esc(d.date)} ${esc(d.meal)}<span class="en">${esc(d.en)}</span></h4>
+      <div class="shopline">🏪 ${esc(SHOPS[d.shop].cn)} ${esc(SHOPS[d.shop].en)}　☎ ${esc(SHOPS[d.shop].tel)}</div>
+      ${ rows ? `<table>
+        <thead><tr><th>#</th><th>便當 Meal box</th><th>數量 Qty</th><th>訂購人 Ordered by</th></tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr><td colspan="2">合計 Total</td><td class="n">${qty}</td><td>NT$${amt.toLocaleString()}</td></tr></tfoot>
+      </table>` : `<p class="hint">本餐尚無訂單 No orders for this meal yet.</p>` }
+    </div>`;
+  });
+  html += `<div class="sumday"><table><tfoot><tr>
+      <td>五餐總計 Grand total</td><td class="n">${grandQty} 份</td>
+      <td colspan="2">NT$${grandAmt.toLocaleString()}</td></tr></tfoot></table></div>`;
+  $("#summaryBody").innerHTML = html;
+}
+
+/* ================= 燈箱 LIGHTBOX ================= */
+function openLb(id){
+  const m = findItem(curDay, id);
+  if (!m || !m.img) return;
+  $("#lbImg").src = m.img;
+  $("#lbCap").innerHTML = `${numOf(m)}. ${esc(m.cn)} — NT$${m.price}<span>${esc(m.en)}</span>`;
+  $("#lb").classList.add("on");
+}
+$("#lb").addEventListener("click", e => { if (e.target.id !== "lbImg") $("#lb").classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#lb").classList.remove("on"); });
+
+/* ================= 登入 LOGIN ================= */
+$("#loginBtn").addEventListener("click", doLogin);
+$("#nameInput").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+
+function doLogin(){
+  const v = $("#nameInput").value.trim();
+  if (!v){
+    const el = $("#nameErr");
+    el.textContent = "請先輸入您的姓名。 Please enter your name first.";
+    el.style.display = "block";
+    return;
+  }
+  me = v; meKey = keyOf(v);
+  localStorage.setItem("ubf_name", me);
+  $("#whoName").textContent = me;
+  $("#whoEn").textContent = "Welcome, " + me;
+  $("#screen-login").classList.add("hide");
+  $("#screen-order").classList.remove("hide");
+  buildMenu(); renderAll();
+  window.scrollTo(0,0);
+}
+$("#logoutBtn").addEventListener("click", () => {
+  $("#screen-order").classList.add("hide");
+  $("#screen-login").classList.remove("hide");
+  $("#nameInput").value = "";
+  $("#nameInput").focus();
+  window.scrollTo(0,0);
+});
+$("#summaryBtn").addEventListener("click", () => {
+  renderSummary();
+  $("#summaryCard").classList.remove("hide");
+  $("#summaryCard").scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("#closeSummary").addEventListener("click", () => $("#summaryCard").classList.add("hide"));
+$("#cancelBtn").addEventListener("click", async () => {
+  if (!orders[curDay]?.[meKey]) return;
+  await clearOrder(curDay);
+  if (!cloud) renderAll();
+});
+
+/* ================= 啟動 BOOT ================= */
+$("#shopBName2").textContent = `${SHOPS.B.cn} ${SHOPS.B.en} · ${SHOPS.B.tel}`;
+buildDays();
+buildMenu();
+const saved = localStorage.getItem("ubf_name");
+if (saved) $("#nameInput").value = saved;
+await initCloud();
+renderAll();
+</script>
+</body>
+</html>
